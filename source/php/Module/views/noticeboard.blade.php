@@ -1,18 +1,20 @@
 <div class="{{ $classes }}">
-    @typography([
-        'variant' => 'h4',
-        'element' => 'h4',
-        'classList' => ['box-title']
-    ])
-        {{ $postTitle }}
-    @endtypography
+    @if (empty($hideTitle) && !empty($postTitle))
+        @typography([
+            'variant' => 'h4',
+            'element' => 'h4',
+            'classList' => ['box-title']
+        ])
+            {{ $postTitle }}
+        @endtypography
+    @endif
 
     @if (!empty($introductoryText))
         {!! $introductoryText !!}
     @endif
 
     <ul>
-        @forelse ($postItems as $postItem)
+        @forelse (($postItems ?? []) as $postItem)
             <li>
                 @if ($postItem['link'])
                     <a href="{{ $postItem['link'] }}">{{ $postItem['title'] }} {{ $postItem['meetingDate'] }}</a>

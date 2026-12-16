@@ -36,15 +36,14 @@ class Noticeboard extends \Modularity\Module {
         $data = array();
 
         $data = array_merge($data, (array) \Modularity\Helper\FormatObject::camelCase(
-            get_fields($this->ID)
+            $this->getFields()
         ));
 
-        $posts = $this->get_posts($data['filterPostsByTag']);
+        $posts = $this->get_posts($data['filterPostsByTag'] ?? 0);
 
         $data = array_merge($data, [
             'classes' => implode(' ', apply_filters('Modularity/Module/Classes', ['box', 'box-panel'], $this->post_type, $this->args)),
-            'postTitle' => $postTitle ?? '',
-            'introductoryText' => isset($introductoryText) ? wpautop($introductoryText) : '',
+            'introductoryText' => wpautop($data['introductoryText'] ?? ''),
             'postItems' => $posts,
             'strings' => $this->get_strings(),
         ]);
@@ -120,8 +119,8 @@ class Noticeboard extends \Modularity\Module {
                 'meetingDate' => $meetingDate,
                 'link' => $link,
             ];
-
-            return $postItems;
         }
+
+        return $postItems;
     }
 }

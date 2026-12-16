@@ -9,7 +9,7 @@ class App {
         $this->Roles = new \ModularityNoticeboard\Admin\Roles\General();
 
         //Register module
-        add_action('plugins_loaded', array($this, 'registerModule'));
+        add_action('init', array($this, 'registerModule'), 5);
 
         // Create post type and taxonomy
         add_action('init', array($this, 'create_post_type'));
